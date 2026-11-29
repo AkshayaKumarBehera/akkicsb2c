@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { translationChunksConfig, translations } from "@spartacus/assets";
-import { FeaturesConfig, I18nConfig, OccConfig, provideConfig, SiteContextConfig } from "@spartacus/core";
+import { FeaturesConfig, I18nConfig, OccConfig, provideConfig, RoutingConfig, SiteContextConfig } from "@spartacus/core";
 import { defaultCmsContentProviders, layoutConfig, mediaConfig } from "@spartacus/storefront";
 
 @NgModule({
@@ -25,6 +25,13 @@ import { defaultCmsContentProviders, layoutConfig, mediaConfig } from "@spartacu
     features: {
       level: '2211.19'
     }
+  }), provideConfig(<RoutingConfig>{
+    routing: {
+      routes: {
+        // The shopping assistant links products by code; the name segment is optional.
+        product: { paths: ['product/:productCode/:name', 'product/:productCode'], paramsMapping: { productCode: 'code' } },
+      },
+    },
   }),provideConfig({
     checkout: {
       guest: true,

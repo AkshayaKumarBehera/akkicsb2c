@@ -4,6 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { EffectsModule } from "@ngrx/effects";
 import { StoreModule } from "@ngrx/store";
 import { AppRoutingModule } from "@spartacus/storefront";
+import { AgentPanelComponent } from './agent-panel/agent-panel.component';
 import { AppComponent } from './app.component';
 import { SpartacusModule } from './spartacus/spartacus.module';
 
@@ -16,7 +17,8 @@ import { SpartacusModule } from './spartacus/spartacus.module';
     StoreModule.forRoot({}),
     AppRoutingModule,
     EffectsModule.forRoot([]),
-    SpartacusModule
+    SpartacusModule,
+    AgentPanelComponent
   ],
   providers: [provideHttpClient(withFetch(), withInterceptorsFromDi())],
   bootstrap: [AppComponent]
