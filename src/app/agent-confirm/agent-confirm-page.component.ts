@@ -31,7 +31,9 @@ interface ConfirmCard {
   imports: [CommonModule, RouterModule],
   styles: [
     `
-      :host { display: block; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+      /* The account page template stretches slot children to full width, so size an inner box. */
+      :host { display: block; }
+      .agent-page { max-width: 640px; margin: 0 auto; }
       .card { border: 1px solid var(--cx-color-light, #d9dee3); border-radius: 8px; padding: 1.25rem; }
       .row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; }
       .row + .row { border-top: 1px solid var(--cx-color-light, #eef0f2); }
@@ -44,26 +46,28 @@ interface ConfirmCard {
     `,
   ],
   template: `
-    <p class="label">An assistant you connected to this store prepared this. Nothing happens until you press the button.</p>
+    <div class="agent-page">
+      <p class="label">An assistant you connected to this store prepared this. Nothing happens until you press the button.</p>
 
-    <p *ngIf="loading()">Loading…</p>
-    <p *ngIf="error()" class="error">{{ error() }}</p>
+      <p *ngIf="loading()">Loading…</p>
+      <p *ngIf="error()" class="error">{{ error() }}</p>
 
-    <div *ngIf="card() as c" class="card">
-      <h2>{{ c.title }}</h2>
-      <div class="row" *ngFor="let l of c.lines">
-        <span>{{ l.name }} <span class="label">× {{ l.quantity }}</span></span><span>{{ l.total }}</span>
+      <div *ngIf="card() as c" class="card">
+        <h2>{{ c.title }}</h2>
+        <div class="row" *ngFor="let l of c.lines">
+          <span>{{ l.name }} <span class="label">× {{ l.quantity }}</span></span><span>{{ l.total }}</span>
+        </div>
+        <div class="row" *ngFor="let d of c.details"><span class="label">{{ d.label }}</span><span>{{ d.value }}</span></div>
+        <div class="row" *ngFor="let t of c.totals" [class.grand]="t.label === 'Total'"><span>{{ t.label }}</span><span>{{ t.value }}</span></div>
+        <p *ngIf="c.notice" class="notice">{{ c.notice }}</p>
+
+        <div *ngIf="state() === 'pending'" class="actions">
+          <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="decide('confirm')">{{ c.confirmLabel }}</button>
+          <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="decide('cancel')">Cancel</button>
+        </div>
+        <p *ngIf="state() === 'expired'" class="error">This confirmation expired. Ask your assistant to prepare it again.</p>
+        <p *ngIf="result()" class="result">{{ result() }}</p>
       </div>
-      <div class="row" *ngFor="let d of c.details"><span class="label">{{ d.label }}</span><span>{{ d.value }}</span></div>
-      <div class="row" *ngFor="let t of c.totals" [class.grand]="t.label === 'Total'"><span>{{ t.label }}</span><span>{{ t.value }}</span></div>
-      <p *ngIf="c.notice" class="notice">{{ c.notice }}</p>
-
-      <div *ngIf="state() === 'pending'" class="actions">
-        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="decide('confirm')">{{ c.confirmLabel }}</button>
-        <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="decide('cancel')">Cancel</button>
-      </div>
-      <p *ngIf="state() === 'expired'" class="error">This confirmation expired. Ask your assistant to prepare it again.</p>
-      <p *ngIf="result()" class="result">{{ result() }}</p>
     </div>
   `,
 })

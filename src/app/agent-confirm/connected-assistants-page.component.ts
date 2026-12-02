@@ -24,28 +24,32 @@ interface ConnectedAssistant {
   imports: [CommonModule],
   styles: [
     `
-      :host { display: block; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+      /* The account page template stretches slot children to full width, so size an inner box. */
+      :host { display: block; }
+      .agent-page { max-width: 720px; margin: 0 auto; }
       .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--cx-color-light, #d9dee3); }
       .meta { color: var(--cx-color-secondary, #5b6b7c); font-size: 0.9rem; }
       .error { color: var(--cx-color-danger, #b00020); }
     `,
   ],
   template: `
-    <p class="meta">
-      Assistants you signed in to this store with (for example from Claude or another AI app). They can search, manage your cart and
-      prepare orders for you; anything that places, cancels or approves something still needs you to confirm it here.
-    </p>
-    <p *ngIf="loading()">Loading…</p>
-    <p *ngIf="error()" class="error">{{ error() }}</p>
-    <p *ngIf="!loading() && !error() && !assistants().length">No assistants are connected to your account.</p>
-    <div class="row" *ngFor="let a of assistants()">
-      <div>
-        <strong>{{ a.name }}</strong>
-        <div class="meta">Connected {{ a.connected | date: 'medium' }} · last used {{ a.lastUsed | date: 'medium' }}</div>
+    <div class="agent-page">
+      <p class="meta">
+        Assistants you signed in to this store with (for example from Claude or another AI app). They can search, manage your cart and
+        prepare orders for you; anything that places, cancels or approves something still needs you to confirm it here.
+      </p>
+      <p *ngIf="loading()">Loading…</p>
+      <p *ngIf="error()" class="error">{{ error() }}</p>
+      <p *ngIf="!loading() && !error() && !assistants().length">No assistants are connected to your account.</p>
+      <div class="row" *ngFor="let a of assistants()">
+        <div>
+          <strong>{{ a.name }}</strong>
+          <div class="meta">Connected {{ a.connected | date: 'medium' }} · last used {{ a.lastUsed | date: 'medium' }}</div>
+        </div>
+        <button type="button" class="btn btn-secondary" [disabled]="busy() === a.id" (click)="revoke(a)">Revoke access</button>
       </div>
-      <button type="button" class="btn btn-secondary" [disabled]="busy() === a.id" (click)="revoke(a)">Revoke access</button>
+      <p *ngIf="message()">{{ message() }}</p>
     </div>
-    <p *ngIf="message()">{{ message() }}</p>
   `,
 })
 export class ConnectedAssistantsPageComponent implements OnInit {
