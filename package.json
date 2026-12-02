@@ -30,6 +30,7 @@
     "@spartacus/cart": "~2211.19.0",
     "@spartacus/checkout": "~2211.19.0",
     "@spartacus/core": "~2211.19.0",
+    "@spartacus/customer-ticketing": "~2211.19.0",
     "@spartacus/order": "~2211.19.0",
     "@spartacus/pdf-invoices": "~2211.19.0",
     "@spartacus/product": "~2211.19.0",

@@ -7,6 +7,7 @@ import { CartSavedCartFeatureModule } from './features/cart/cart-saved-cart-feat
 import { WishListFeatureModule } from './features/cart/wish-list-feature.module';
 import { CartQuickOrderFeatureModule } from './features/cart/cart-quick-order-feature.module';
 import { CartImportExportFeatureModule } from './features/cart/cart-import-export-feature.module';
+import { CustomerTicketingFeatureModule } from './features/customer-ticketing/customer-ticketing-feature.module';
 import { OrderFeatureModule } from './features/order/order-feature.module';
 import { CheckoutFeatureModule } from './features/checkout/checkout-feature.module';
 import { PersonalizationFeatureModule } from './features/tracking/personalization-feature.module';
@@ -75,6 +76,7 @@ import { ProductImageZoomFeatureModule } from './features/product/product-image-
     CartQuickOrderFeatureModule,
     CartImportExportFeatureModule,
     OrderFeatureModule,
+    CustomerTicketingFeatureModule,
     CheckoutFeatureModule,
     PersonalizationFeatureModule,
     StoreFinderFeatureModule,
