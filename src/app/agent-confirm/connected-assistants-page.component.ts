@@ -15,7 +15,8 @@ interface ConnectedAssistant {
  * My Account > Connected assistants (design §5 "revocable from My Account", Phase 4c): the outside
  * assistants (over MCP) the signed-in user allowed to use this store for them, and revoking one.
  * Revoking stops that assistant at once (its tokens and the store token behind them), and its
- * unconfirmed proposals can no longer be confirmed. AuthGuard on the route.
+ * unconfirmed proposals can no longer be confirmed. AuthGuard on the route. Rendered in the CMS page
+ * /my-account/connected-assistants (flex type ConnectedAssistantsComponent), whose title is the heading.
  */
 @Component({
   selector: 'app-connected-assistants-page',
@@ -30,7 +31,6 @@ interface ConnectedAssistant {
     `,
   ],
   template: `
-    <h1>Connected assistants</h1>
     <p class="meta">
       Assistants you signed in to this store with (for example from Claude or another AI app). They can search, manage your cart and
       prepare orders for you; anything that places, cancels or approves something still needs you to confirm it here.

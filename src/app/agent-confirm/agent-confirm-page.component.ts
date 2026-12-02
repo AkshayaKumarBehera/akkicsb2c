@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { AuthStorageService } from '@spartacus/core';
+import { RouterModule } from '@angular/router';
+import { AuthStorageService, RoutingService } from '@spartacus/core';
 import { firstValueFrom } from 'rxjs';
 import { AGENT_SERVICE_URL } from '../agent-panel/agent-panel.component';
 
@@ -22,7 +22,8 @@ interface ConfirmCard {
  * (over MCP) prepared, such as placing an order (design §9: C-tier tools return a confirmation URL
  * to a Commerce-hosted confirm page). The assistant can't confirm; only this page, as the same
  * account the assistant signed in with, can. AuthGuard on the route sends signed-out users to
- * the login and back here.
+ * the login and back here. Rendered in the CMS page /agent/confirm (flex type AgentConfirmComponent),
+ * whose title is the page heading.
  */
 @Component({
   selector: 'app-agent-confirm-page',
@@ -43,7 +44,6 @@ interface ConfirmCard {
     `,
   ],
   template: `
-    <h1>Confirm with your assistant</h1>
     <p class="label">An assistant you connected to this store prepared this. Nothing happens until you press the button.</p>
 
     <p *ngIf="loading()">Loading…</p>
@@ -68,7 +68,7 @@ interface ConfirmCard {
   `,
 })
 export class AgentConfirmPageComponent implements OnInit {
-  private readonly route = inject(ActivatedRoute);
+  private readonly routing = inject(RoutingService);
   private readonly authStorage = inject(AuthStorageService);
 
   readonly loading = signal(true);
@@ -78,8 +78,8 @@ export class AgentConfirmPageComponent implements OnInit {
   readonly state = signal<string>('pending');
   readonly result = signal<string | undefined>(undefined);
 
-  private get id(): string {
-    return this.route.snapshot.paramMap.get('id') ?? '';
+  private async id(): Promise<string> {
+    return (await firstValueFrom(this.routing.getParams()))['id'] ?? '';
   }
 
   private async token(): Promise<string | undefined> {
@@ -88,7 +88,7 @@ export class AgentConfirmPageComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     try {
-      const res = await fetch(`${AGENT_SERVICE_URL}/api/confirmations/${encodeURIComponent(this.id)}`, {
+      const res = await fetch(`${AGENT_SERVICE_URL}/api/confirmations/${encodeURIComponent(await this.id())}`, {
         headers: { authorization: `Bearer ${await this.token()}` },
       });
       const body = await res.json();
@@ -109,7 +109,7 @@ export class AgentConfirmPageComponent implements OnInit {
   async decide(decision: 'confirm' | 'cancel'): Promise<void> {
     this.busy.set(true);
     try {
-      const res = await fetch(`${AGENT_SERVICE_URL}/api/confirmations/${encodeURIComponent(this.id)}/decision`, {
+      const res = await fetch(`${AGENT_SERVICE_URL}/api/confirmations/${encodeURIComponent(await this.id())}/decision`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${await this.token()}` },
         body: JSON.stringify({ decision }),
