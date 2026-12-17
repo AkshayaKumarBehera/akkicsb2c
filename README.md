@@ -1,27 +1,51 @@
-# Akkicsb2c
+# akkicsb2c: B2C Composable Storefront with an AI shopping assistant
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+An SAP Commerce **B2C storefront** built on **Composable Storefront (Spartacus) 2211.19** and Angular 17, extended with an **AI shopping assistant** that can search, compare and fill the cart for the signed-in shopper.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Spartacus B2C storefront** for the `electronics-spa` site, talking to SAP Commerce over OCC.
+- **Assistant panel on every page:** the `<occ-agent-panel>` web component, given the shopper's OCC token and active cart. When the agent changes the cart, the Spartacus mini-cart refreshes, and product links route inside the storefront.
+- **Actions confirmed by the shopper:** `/agent/confirm/:id` is where a signed-in shopper confirms an action an outside assistant prepared over MCP, such as placing an order. The assistant itself can never confirm.
+- **My Account > Connected assistants:** shoppers see and manage the assistants connected to their account.
+- **CMS-driven agent pages,** with in-page `#section` links that scroll to their section.
 
-## Code scaffolding
+## Prerequisites
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Node 18+ and Angular CLI 17
+- SAP Commerce 2211 with the `electronics-spa` site, OCC at `https://localhost:9002`
+- The agent service from [sap-commerce-customisations](https://github.com/AkshayaKumarBehera/sap-commerce-customisations) (`agentic-storefront/agent-service`), running at `http://localhost:8787`
 
-## Build
+## Run it
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+yarn install        # or npm install
+ng serve            # http://localhost:4200
+```
 
-## Running unit tests
+The OCC base URL is in `src/app/spartacus/spartacus-configuration.module.ts`; the agent service URL is `AGENT_SERVICE_URL` in `src/app/agent-panel/agent-panel.component.ts`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+| Command | What it does |
+|---|---|
+| `ng serve` | Development server with live reload |
+| `ng build` | Production build into `dist/` |
+| `ng test` | Unit tests |
 
-## Running end-to-end tests
+## Related projects
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+These repositories together make up an agentic commerce suite: a commerce platform, storefronts, an SAP Commerce integration, and AI assistants that shop through governed APIs.
 
-## Further help
+| Repository | What it is |
+|---|---|
+| [EComProject](https://github.com/AkshayaKumarBehera/EComProject) | Headless, multi-store, multi-country commerce platform (Spring Boot, Angular, PostgreSQL) with REST and GraphQL APIs |
+| [sap-commerce-customisations](https://github.com/AkshayaKumarBehera/sap-commerce-customisations) | SAP Commerce 2211 extensions and an agentic storefront service over OCC |
+| [akkicsb2c](https://github.com/AkshayaKumarBehera/akkicsb2c) | B2C Composable Storefront (Spartacus 2211) with an AI shopping assistant |
+| [akkicsb2b](https://github.com/AkshayaKumarBehera/akkicsb2b) | B2B Composable Storefront (Spartacus 2211) with an AI buying assistant |
+| [omniroute-mcp](https://github.com/AkshayaKumarBehera/omniroute-mcp) | TypeScript client, CLI and MCP server for the OmniRoute AI gateway |
+| [akkiai-streamlit-chatbot](https://github.com/AkshayaKumarBehera/akkiai-streamlit-chatbot) | Multi-user Streamlit chatbot with persistent Postgres chat history |
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Author
+
+**Akshaya Kumar Behera**, Full Stack and Enterprise Commerce Architect (Java, Angular, SAP Commerce). [GitHub profile](https://github.com/AkshayaKumarBehera)
+
+Copyright © 2026 Akshaya Kumar Behera. All rights reserved.
